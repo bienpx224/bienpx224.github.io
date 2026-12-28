@@ -1,0 +1,37 @@
+/* Trang giới thiệu gửi khách: khối mở đầu, sơ đồ mô hình hệ thống, bảng và mục mở rộng */
+.ban-khach main { max-width: 1160px; }
+.gt-hero p { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.gt-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+.gt-nut a { text-decoration: none; padding: 9px 16px; font-weight: 700; }
+.gt-mo-hinh { display: grid; grid-template-columns: 1fr 40px 1.1fr 40px 1fr; gap: 8px; align-items: stretch; }
+.gt-cot { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.gt-o { background: #fff; border: 2px solid var(--vien); border-radius: 12px; padding: 11px 13px; }
+.gt-o b { display: block; } .gt-o span { color: var(--phu); font-size: 14px; }
+.gt-lon { border-color: var(--chinh); background: #f0fdfa; }
+.gt-tien { border-color: #ca8a04; background: #fefce8; }
+.gt-sau { border-style: dashed; background: #fff7ed; }
+.gt-mui { display: grid; place-items: center; color: var(--chinh); font-size: 24px; font-weight: 800; }
+.gt-mui i { font-style: normal; }
+.gt-bang { overflow-x: auto; }
+.gt-bang table { background: #fff; border: 1px solid var(--vien); }
+.gt-mo { margin-bottom: 8px; padding: 12px 16px; }
+.gt-mo summary { cursor: pointer; }
+.gt-mo[open] summary { margin-bottom: 8px; }
+@media (max-width: 820px) {
+  .gt-mo-hinh { grid-template-columns: 1fr; }
+  .gt-mui i { transform: rotate(90deg); }
+}
+/* Tab màn hình: đưa khung xem màn lên ngay dưới lời mở đầu, "Một ca làm việc" xuống sau */
+.ban-khach #mh-goc { display: flex; flex-direction: column; }
+.ban-khach #mh-goc > .mh-tuong-tac { order: 2; }
+.ban-khach #mh-goc > .mh-tieu { order: 3; margin-top: 22px; }
+.ban-khach #mh-goc > .mh-ca-lam { order: 4; }
+@media (max-width: 700px) { .ban-khach .mh-gt-mau { display: none; } }
+/* Điện thoại: gọn lời mở đầu, chọn màn thành một hàng vuốt ngang để thấy màn ngay */
+@media (max-width: 700px) {
+  .ban-khach .mh-gioi-thieu .mh-nho { display: none; }
+  .ban-khach .mh-chon-nhom { flex-wrap: nowrap; }
+  .ban-khach .mh-chon-nhom button { flex: 1; min-width: 0; }
+  .ban-khach .mh-ds-man { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .ban-khach .mh-ds-man button { flex: none; }
+}

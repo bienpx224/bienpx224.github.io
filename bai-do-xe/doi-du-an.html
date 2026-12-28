@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý điểm đỗ xe lòng đường — Giải pháp và bản PoC</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/man-hinh.css">
+</head>
+<body>
+<header class="dau">
+  <h1>Quản lý điểm đỗ xe lòng đường</h1>
+  <div class="mo-ta">Giải pháp và bản PoC · ghi nhận xe, tính tiền theo block, thu QR tự xác nhận, sơ đồ 2D thời gian thực, giám sát nhân viên thu · bản 18/12/2026</div>
+  <p><a class="nut" href="./" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;font-weight:700">Mở bản giới thiệu gửi khách ↗</a></p>
+  <nav class="tab" role="tablist">
+    <button data-tab="tong-quan" role="tab">1. Tổng quan</button>
+    <button data-tab="demo" role="tab">2. Demo trực tiếp</button>
+    <button data-tab="man-hinh" role="tab">3. Màn hình dự kiến</button>
+    <button data-tab="tinh-nang" role="tab">4. Tính năng</button>
+    <button data-tab="kien-truc" role="tab">5. Kiến trúc</button>
+    <button data-tab="lo-trinh" role="tab">6. PoC và lộ trình</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============ 1. TỔNG QUAN ============ -->
+<section class="trang" id="tong-quan">
+  <div class="hero">
+    <div class="the">
+      <p class="lon">Mỗi lượt đỗ có giờ vào, số tiền, người thu và hình thức thu. Quản lý nhìn thấy cả bãi từ xa, biết xe nào chưa thu và nhân viên đang ở đâu.</p>
+      <p>Ứng dụng dành cho công ty khai thác điểm đỗ xe kẻ vạch dọc đường. Nhân viên thu dùng điện thoại; quản lý dùng màn hình điều hành; tài xế chỉ cần quét mã QR, không phải cài gì.</p>
+      <p><a href="#demo" data-mo-tab="demo" class="nut chinh" style="text-decoration:none">▶ Mở hệ thống dùng thử</a></p>
+    </div>
+    <div class="the">
+      <h3>Màu xe trên sơ đồ</h3>
+      <p><span class="cham" style="background:var(--xanh)"></span><b>Xanh</b> — xe vừa vào, đang trong thời gian miễn phí (đếm ngược)</p>
+      <p><span class="cham" style="background:var(--do)"></span><b>Đỏ</b> — đã quá thời gian miễn phí, chưa thu đủ (nhấp nháy)</p>
+      <p><span class="cham" style="background:var(--vang)"></span><b>Vàng</b> — đã thu đủ tới thời điểm hiện tại</p>
+      <p><span class="cham" style="background:#fff;border:2px dashed var(--tim)"></span><b>Viền tím</b> — xe đỗ ngoài vạch</p>
+      <p class="phu nho">Màu do hệ thống tự tính từ giờ vào, biểu giá và số tiền đã thu; không ai chọn tay.</p>
+    </div>
+  </div>
+
+  <h2 class="khoang">Bài toán</h2>
+  <div class="luoi luoi-3">
+    <div class="the"><h3>Thất thu không đo được</h3><p>Xe đỗ mà không được ghi; tiền mặt thu rồi không nộp; xe đi khi chưa ai ra thu. Không có số liệu để biết mất bao nhiêu.</p></div>
+    <div class="the"><h3>Bãi dài, khó bao quát</h3><p>Một tuyến dài vài trăm mét, có khúc cua, không chia ô. Nhân viên ở bốt không thấy hết; quản lý không thấy gì nếu không có mặt.</p></div>
+    <div class="the"><h3>Tranh cãi khi thu tiền</h3><p>Thu sớm, thu xe ngoài vạch, thu sai số tiền dễ gây tranh cãi với tài xế và rủi ro cho công ty. Cần có căn cứ rõ ràng cho từng khoản thu.</p></div>
+  </div>
+
+  <h2 class="khoang">Cách hệ thống làm việc</h2>
+  <div class="buoc">
+    <div><b>Ghi nhận xe vào</b><br><span class="nho">Nhân viên chụp ảnh xe (Bản 1) hoặc camera tự thấy xe đứng yên trong vạch (Bản 2). Bắt đầu tính giờ.</span></div>
+    <div><b>Đếm giờ, tô màu</b><br><span class="nho">Sơ đồ 2D đổi màu theo biểu giá: miễn phí → chờ thu → đã thu → cần thu bù khi sang block mới.</span></div>
+    <div><b>Thu tiền</b><br><span class="nho">QR đúng số tiền, ngân hàng báo về là tự xác nhận trong vài giây. Tiền mặt ghi ngay tại xe, nộp cuối ca.</span></div>
+    <div><b>Cảnh báo</b><br><span class="nho">Xe chờ thu quá lâu mà nhân viên chưa tới gần ⇒ báo nhân viên, rồi báo điều hành. Kèm dòng thời gian và định vị làm bằng chứng.</span></div>
+    <div><b>Đối soát, báo cáo</b><br><span class="nho">QR khớp ngân hàng, tiền mặt khớp ca, khoản thu theo thực tế có nhãn, thất thu theo bãi, ca, nhân viên.</span></div>
+  </div>
+
+  <h2 class="khoang">Hai bản</h2>
+  <table class="bang the" style="padding:0">
+    <tr><th></th><th>Bản 1 — vận hành bằng nhân viên</th><th>Bản 2 — thêm camera</th></tr>
+    <tr><td>Ghi nhận xe vào</td><td>Nhân viên chụp ảnh trên app</td><td>Camera tự nhận diện xe đứng yên trong vạch, phân biệt trong/ngoài vạch</td></tr>
+    <tr><td>Thời điểm tính giờ</td><td>Lúc nhân viên ghi nhận</td><td>Lúc xe thực sự đỗ</td></tr>
+    <tr><td>Thu tiền</td><td colspan="2">QR chuyển khoản tự xác nhận · tiền mặt có biên nhận điện tử · ghi nhận VETC (đối soát theo kỳ)</td></tr>
+    <tr><td>Kiểm soát nhân viên</td><td>Định vị điện thoại trong ca, cảnh báo xe chờ thu, lịch sử</td><td>Thêm: đối chiếu xe camera thấy với xe nhân viên ghi và thu</td></tr>
+    <tr><td>Hạ tầng</td><td>Điện thoại Android cho nhân viên</td><td>Thêm camera IP (dùng camera có sẵn nếu xuất RTSP) và đường truyền</td></tr>
+  </table>
+
+  <div class="nguyen-tac khoang">
+    <b>Hai nguyên tắc của giải pháp.</b> (1) <b>Mọi khoản thu đều được ghi vết đầy đủ</b>: ai thu, lúc nào, ở đâu, bao nhiêu, theo hình thức nào, lý do nếu khác quy định. Mỗi bãi có <b>hai chế độ vận hành</b>, quản trị bật/tắt bằng cấu hình, có hiệu lực ngay: <b>Đúng quy định</b> (chỉ thu xe trong vạch, sau thời gian miễn phí, đúng biểu giá) và <b>Theo thực tế bãi</b> (cho thu trước, thu xe ngoài vạch, sửa số tiền theo thoả thuận; mỗi khoản gắn nhãn và có lý do). Không chế độ nào thu quá biểu giá. (2) <b>Hệ thống cảnh báo và cung cấp bằng chứng; công ty là người kết luận</b>. Định vị điện thoại có sai số 5–20 m nên chỉ dùng làm tín hiệu gợi ý.
+  </div>
+</section>
+
+<!-- ============ 2. DEMO (dựng bởi khung-demo.js) ============ -->
+<section class="trang" id="demo"></section>
+
+<!-- ============ MÀN HÌNH DỰ KIẾN (nội dung do man-hinh-*.js dựng) ============ -->
+<section class="trang" id="man-hinh">
+  <div id="mh-goc"></div>
+</section>
+
+<!-- ============ 3. TÍNH NĂNG ============ -->
+<section class="trang" id="tinh-nang">
+  <p><span class="nhan poc">PoC</span> có trong bản demo chạy thật · <span class="nhan b1">Bản 1</span> vận hành bằng nhân viên · <span class="nhan b2">Bản 2</span> thêm camera · <span class="nhan sau">Sau</span> hướng phát triển</p>
+  <div class="luoi luoi-3">
+    <div class="the"><h3>📱 App nhân viên thu</h3>
+      <table class="bang">
+        <tr><td>Đăng nhập, vào ca, kiểm đúng vị trí bãi</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Danh sách xe theo mức ưu tiên (đỏ lên đầu)</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Ghi nhận xe vào: chụp ảnh, biển số, đoạn vạch gợi ý theo GPS</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Gợi ý biển số từ ảnh chụp</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Thu QR đúng số tiền, tự xác nhận</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Thu tiền mặt; khác số tiền phải ghi lý do</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Chế độ theo thực tế bãi: thu trước, thu xe ngoài vạch, sửa số tiền — có lý do, gắn nhãn, không vượt biểu giá</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Thu bù khi sang block mới</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Xác nhận xe ra, ghi thất thu nếu còn thiếu</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Sửa biển số, huỷ lượt ghi nhầm hoặc trùng (giám sát duyệt, vẫn lưu vết)</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Cuối ngày: đóng hoặc bàn giao mọi lượt còn mở</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Thông báo đẩy khi có xe chờ thu</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Ghi nhận khoản VETC (chưa kết nối máy VETC)</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Biên nhận điện tử cho tài xế</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Định vị chạy nền cả khi tắt màn hình (Android)</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Kết ca, bàn giao, nộp tiền mặt</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Cảnh báo khi tắt định vị hoặc mất tín hiệu trong ca</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Làm việc khi mất mạng, tự đồng bộ lại</td><td><span class="nhan b1">Bản 1</span></td></tr>
+      </table></div>
+    <div class="the"><h3>🖥 Màn hình điều hành, kế toán, giám đốc</h3>
+      <table class="bang">
+        <tr><td>Sơ đồ 2D thời gian thực: đoạn vạch, xe theo màu, nhân viên</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Chỉ số ca: xe đang đỗ, doanh thu theo hình thức, xe chờ thu</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Cảnh báo, bằng chứng (dòng thời gian, định vị), ghi kết luận</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Nhật ký chỉ ghi thêm, lọc theo xe, nhân viên</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Cấu hình biểu giá, hai chế độ vận hành (đúng quy định / theo thực tế bãi), ngưỡng cảnh báo</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Phát lại đường đi của nhân viên trong ca</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Xem khoản QR đã xác nhận / đang chờ</td><td><span class="nhan poc">PoC</span></td></tr>
+        <tr><td>Đối soát QR đầy đủ (tiền lệch, tiền về sau khi đóng lượt, hoàn tiền), tiền mặt cuối ca</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Đối soát VETC bằng file sao kê kỳ 10 ngày</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Báo cáo doanh thu, thất thu, khoản thu theo thực tế theo bãi/ca/nhân viên; xuất Excel</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Nhiều bãi, vẽ đoạn vạch trên bản đồ</td><td><span class="nhan b1">Bản 1</span></td></tr>
+        <tr><td>Biểu giá theo loại xe, khung giờ, ngày lễ</td><td><span class="nhan b1">Bản 1</span></td></tr>
+      </table></div>
+    <div class="the"><h3>📷 Camera</h3>
+      <table class="bang">
+        <tr><td>Kết nối camera IP có sẵn qua RTSP</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Vẽ vùng vạch trên khung hình camera</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Tự tạo lượt đỗ khi xe đứng yên trong vạch</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Phân biệt trong vạch / ngoài vạch</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Đọc biển số khi góc nhìn cho phép, điểm đầu/cuối bãi</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Đối chiếu xe camera thấy với xe nhân viên ghi, thu</td><td><span class="nhan b2">Bản 2</span></td></tr>
+        <tr><td>Ảnh bằng chứng lúc vào, thu, ra</td><td><span class="nhan b2">Bản 2</span></td></tr>
+      </table>
+      <h3 class="khoang">Hướng phát triển</h3>
+      <table class="bang">
+        <tr><td>Kết nối trực tiếp VETC (khi VETC cấp dữ liệu)</td><td><span class="nhan sau">Sau</span></td></tr>
+        <tr><td>Trang công khai cho tài xế: bãi nào còn chỗ</td><td><span class="nhan sau">Sau</span></td></tr>
+        <tr><td>Trợ lý AI trả lời câu hỏi về doanh thu, thất thu</td><td><span class="nhan sau">Sau</span></td></tr>
+        <tr><td>Kết nối báo cáo lên hệ thống của cơ quan quản lý</td><td><span class="nhan sau">Sau</span></td></tr>
+      </table></div>
+  </div>
+</section>
+
+<!-- ============ 4. KIẾN TRÚC ============ -->
+<section class="trang" id="kien-truc">
+  <p>Hệ thống dựng trên <b>bộ khung kỹ thuật sẵn có của đội</b> (đăng nhập và phân quyền, thanh toán QR tự xác nhận, thông báo đa kênh, báo cáo). Phần viết mới chỉ là lõi nghiệp vụ điểm đỗ và hai giao diện, nên làm nhanh và ổn định ngay từ đầu.</p>
+  <p class="nho"><span class="cham" style="border:2px solid var(--chinh)"></span>viết mới &nbsp; <span class="cham" style="border:2px dashed #64748b"></span>tái dùng nền tảng có sẵn &nbsp; <span class="cham" style="background:#fff7ed;border:1px solid #fed7aa"></span>bên ngoài</p>
+  <div class="tang"><div class="ten-tang">Thiết bị</div><div class="hop-tang">
+    <div class="khoi ngoai"><b>Điện thoại nhân viên</b>Android công ty cấp · camera chụp · GPS</div>
+    <div class="khoi ngoai"><b>Máy tính điều hành</b>trình duyệt</div>
+    <div class="khoi ngoai"><b>Camera IP (Bản 2)</b>luồng RTSP</div>
+    <div class="khoi ngoai"><b>Điện thoại tài xế</b>app ngân hàng bất kỳ, quét VietQR</div></div></div>
+  <div class="tang"><div class="ten-tang">Ứng dụng</div><div class="hop-tang">
+    <div class="khoi moi"><b>App nhân viên thu</b>web app cài lên màn hình (PoC) → app Android (Bản 1)</div>
+    <div class="khoi moi"><b>Màn hình điều hành</b>sơ đồ 2D, cảnh báo, đối soát, cấu hình</div>
+    <div class="khoi tai-dung"><b>Quản trị người dùng</b>vai trò, quyền theo bãi</div>
+    <div class="khoi tai-dung"><b>Báo cáo</b>(Bản 1)</div></div></div>
+  <div class="tang"><div class="ten-tang">Dịch vụ</div><div class="hop-tang">
+    <div class="khoi moi"><b>Dịch vụ điểm đỗ (lõi)</b>bãi, đoạn vạch, biểu giá, lượt đỗ, khoản thu, ca, định vị, cảnh báo, nhật ký; đẩy thời gian thực</div>
+    <div class="khoi moi"><b>Xử lý hình ảnh (Bản 2)</b>đọc RTSP, nhận diện xe, vùng vạch → sự kiện xe vào/ra</div>
+    <div class="khoi tai-dung"><b>Đăng nhập một lần, phân quyền</b></div>
+    <div class="khoi tai-dung"><b>Thanh toán</b>sinh VietQR, nhận báo có từ ngân hàng, đối soát</div>
+    <div class="khoi tai-dung"><b>Thông báo</b>đẩy lên điện thoại, SMS</div>
+    <div class="khoi tai-dung"><b>Nhân sự, ca trực</b>(Bản 1)</div></div></div>
+  <div class="tang"><div class="ten-tang">Hạ tầng</div><div class="hop-tang">
+    <div class="khoi"><b>PostgreSQL</b>dữ liệu nghiệp vụ</div><div class="khoi"><b>Redis</b>hàng đợi, thời gian thực</div>
+    <div class="khoi"><b>Kho ảnh</b>ảnh xe, ảnh bằng chứng</div>
+    <div class="khoi ngoai"><b>Ngân hàng + SePay</b>báo biến động số dư</div>
+    <div class="khoi"><b>Máy chủ</b>New Match (thuê bao) hoặc hạ tầng của khách</div></div></div>
+
+  <h2 class="khoang">Luồng thu tiền QR (tự xác nhận)</h2>
+  <div class="the dong-chay">
+    <span class="b">Nhân viên bấm "Thu QR"</span><span class="mt">→</span><span class="b">Dịch vụ điểm đỗ tính số tiền</span><span class="mt">→</span>
+    <span class="b">Thanh toán sinh VietQR (số tiền + mã lượt)</span><span class="mt">→</span><span class="b">Tài xế quét, chuyển khoản</span><span class="mt">→</span>
+    <span class="b">Ngân hàng báo SePay</span><span class="mt">→</span><span class="b">Webhook xác thực, khớp mã lượt</span><span class="mt">→</span>
+    <span class="b">Xe chuyển vàng trên app và sơ đồ (≤ 10 giây)</span>
+  </div>
+
+  <h2 class="khoang">Vòng đời một lượt đỗ</h2>
+  <div class="the dong-chay">
+    <span class="b">Ghi nhận xe vào</span><span class="mt">→</span>
+    <span class="b" style="border-color:var(--xanh)">🟩 Miễn phí</span><span class="mt">→ hết miễn phí →</span>
+    <span class="b" style="border-color:var(--do)">🟥 Chờ thu</span><span class="mt">→ thu đủ →</span>
+    <span class="b" style="border-color:var(--vang)">🟨 Đã thu</span><span class="mt">→ sang block mới → 🟥 thu bù →</span>
+    <span class="b">Xe ra</span><span class="mt">(còn thiếu ⇒ thất thu, cảnh báo)</span>
+  </div>
+  <p class="nho phu">Tiền phải thu = 0 nếu đỗ ≤ thời gian miễn phí; ngược lại = số block (làm tròn lên) × giá mỗi block. Ví dụ 15 phút miễn phí, block 60 phút, 50.000 đ: đỗ 10 phút = 0 đ · 16 phút = 50.000 đ · 61 phút = 100.000 đ.</p>
+
+  <h2 class="khoang">Định vị và cảnh báo: làm được gì, không làm gì</h2>
+  <div class="luoi luoi-2">
+    <div class="the"><h3>Làm được</h3><ul class="nho"><li>Biết nhân viên có rời bốt, có đi về phía đoạn có xe chờ thu hay không.</li><li>Cảnh báo khi xe chờ thu quá ngưỡng mà nhân viên vẫn ở xa; leo thang lên điều hành.</li><li>Lưu lịch sử vị trí trong ca để đối chiếu khi có giải trình.</li><li>Ghi khoảng cách tới xe ở mỗi khoản thu.</li></ul></div>
+    <div class="the"><h3>Không làm</h3><ul class="nho"><li>Không kết luận nhân viên sai: GPS điện thoại lệch 5–20 m, không đủ để chỉ ra từng xe.</li><li>Không định vị ngoài ca.</li><li>Không thay người quyết định: hệ thống đưa bằng chứng, công ty kết luận.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 5. PoC VÀ LỘ TRÌNH ============ -->
+<section class="trang" id="lo-trinh">
+  <div class="luoi luoi-2">
+    <div class="the"><h2>Thí điểm tại bãi mẫu (tuần 3–5)</h2>
+      <p>Chạy thật trên một bãi mẫu: app nhân viên, màn hình điều hành, QR chuyển khoản thật tự xác nhận, sơ đồ 2D thời gian thực, cảnh báo, nhật ký.</p>
+      <table class="bang"><tr><th>Chỉ tiêu đạt</th><th>Mức</th></tr>
+        <tr><td>Tính tiền</td><td>Đúng 100% bộ ca kiểm (0, 15, 16, 60, 61, 120, 121 phút; trả trước; thu bù)</td></tr>
+        <tr><td>QR tự xác nhận</td><td>≤ 10 giây, 19/20 lần thử</td></tr>
+        <tr><td>Sơ đồ cập nhật</td><td>≤ 3 giây sau thao tác</td></tr>
+        <tr><td>Cảnh báo</td><td>Đúng ngưỡng cấu hình; không báo khi nhân viên đã ở gần</td></tr></table></div>
+    <div class="the"><h2>Chạy thử kỹ thuật camera (trước khi ký)</h2>
+      <p>Dùng một camera IP có sẵn và video quay tại bãi mẫu (ngày, tối, có cây che). Nhận diện xe bằng mô hình có sẵn, vẽ vùng vạch, sinh sự kiện xe vào/ra.</p>
+      <table class="bang"><tr><th>Đo</th><th>Mục tiêu</th></tr>
+        <tr><td>Phát hiện xe đỗ trong vạch (ban ngày)</td><td>≥ 90%</td></tr>
+        <tr><td>Ban đêm, mưa, cây che</td><td>Có số đo để quyết định vị trí lắp camera</td></tr>
+        <tr><td>Đọc biển số</td><td>Theo khoảng cách, góc nhìn</td></tr>
+        <tr><td>Tài nguyên máy</td><td>Để chọn xử lý tại chỗ hay tập trung</td></tr></table></div>
+  </div>
+
+  <h2 class="khoang">Lộ trình</h2>
+  <div class="the">
+    <div class="moc"><b>Trước khi ký</b> — xem trang mô phỏng này; chạy thử kỹ thuật camera 1–2 tuần trên camera có sẵn và video quay tại bãi; làm việc với VETC về dữ liệu giao dịch.</div>
+    <div class="moc"><b>Tuần 1–2</b> — khảo sát, chốt biểu giá, quy trình, giao diện; tài liệu thiết kế được công ty xác nhận.</div>
+    <div class="moc"><b>Tuần 3–5</b> — thí điểm tại bãi mẫu: app nhân viên, màn hình điều hành, QR chuyển khoản thật tự xác nhận, sơ đồ 2D, cảnh báo, hai chế độ vận hành.</div>
+    <div class="moc"><b>Tháng 2–3</b> — ca và tiền mặt, đối soát, báo cáo, app Android, ghi nhận khi mất mạng; triển khai lần lượt các bãi, đào tạo.</div>
+    <div class="moc" style="border-left-color:#f59e0b"><b>Tháng 3–4</b> — giám sát bằng camera AI, đối chiếu camera với nhân viên; nghiệm thu, bàn giao.</div>
+  </div>
+
+  <h2 class="khoang">Cần công ty khai thác cung cấp</h2>
+  <div class="luoi luoi-2">
+    <div class="the"><ul class="nho">
+      <li>Bãi mẫu cho PoC; cho phép quay video, đặt camera thử.</li>
+      <li>Biểu giá chính thức (loại xe, ngày/đêm, lễ, vé tháng); giờ hoạt động, đỗ qua đêm, xe được miễn phí; yêu cầu biên lai, hoá đơn.</li>
+      <li>Tài khoản nhận tiền đứng tên công ty (hoặc từng bãi) để liên kết báo biến động số dư.</li>
+      <li>Số bãi, số nhân viên mỗi ca; công ty có cấp điện thoại cho nhân viên không.</li></ul></div>
+    <div class="the"><ul class="nho">
+      <li>Chế độ vận hành mặc định của từng bãi; ai được bật/tắt chế độ.</li>
+      <li>Ngưỡng cảnh báo, người nhận leo thang, có cần tự động gọi điện.</li>
+      <li>Camera hiện có (của công ty, phường, Sở) và khả năng lấy luồng RTSP.</li>
+      <li>Nơi đặt hệ thống; yêu cầu kết nối, báo cáo lên cơ quan quản lý; dữ liệu VETC theo hợp đồng.</li></ul></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/khung-demo.js"></script>
+<script src="assets/js/cau-hinh-bieu-gia-hinh-hoc.js"></script>
+<script src="assets/js/mo-phong-loi-nghiep-vu.js"></script>
+<script src="assets/js/mo-phong-vong-lap-bao-ve-ao.js"></script>
+<script src="assets/js/so-do-2d-svg.js"></script>
+<script src="assets/js/app-bao-ve-man-hinh.js"></script>
+<script src="assets/js/app-bao-ve-thu-tien-qr.js"></script>
+<script src="assets/js/huy-luot-ghi-nham.js"></script>
+<script src="assets/js/bang-dieu-hanh-quan-ly.js"></script>
+<script src="assets/js/man-hinh-du-lieu-mau.js"></script>
+<script src="assets/js/man-hinh-so-do-svg.js"></script>
+<script src="assets/js/man-hinh-app-nhan-vien.js"></script>
+<script src="assets/js/man-hinh-app-thu-tien.js"></script>
+<script src="assets/js/man-hinh-quan-tri.js"></script>
+<script src="assets/js/man-hinh-quan-tri-tien-ca.js"></script>
+<script src="assets/js/man-hinh-quan-tri-cau-hinh.js"></script>
+<script src="assets/js/man-hinh-quan-tri-camera-quyen.js"></script>
+<script src="assets/js/man-hinh-trinh-bay.js"></script>
+<script src="assets/js/khoi-dong-trang.js"></script>
+<script src="assets/js/kich-ban-dung-thu.js"></script>
+</body>
+</html>

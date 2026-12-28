@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý điểm đỗ xe lòng đường · Giới thiệu giải pháp</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/man-hinh.css">
+<link rel="stylesheet" href="assets/gioi-thieu.css">
+</head>
+<body class="ban-khach">
+<header class="dau">
+  <h1>Quản lý điểm đỗ xe lòng đường</h1>
+  <div class="mo-ta">New Match · giới thiệu giải pháp: ứng dụng cho nhân viên thu và hệ thống quản trị</div>
+  <nav class="tab" role="tablist">
+    <button data-tab="tong-quan" role="tab">1. Tổng quan</button>
+    <button data-tab="man-hinh" role="tab">2. Màn hình ứng dụng</button>
+    <button data-tab="demo" role="tab">3. Dùng thử</button>
+  </nav>
+</header>
+<main>
+
+<section class="trang" id="tong-quan">
+  <div class="the gt-hero">
+    <p>Mỗi lượt đỗ có giờ vào, số tiền, người thu và hình thức thu. Quản lý xem bãi từ xa, biết xe nào chưa thu.</p>
+    <div class="gt-nut">
+      <a href="#man-hinh" data-mo-tab="man-hinh" class="nut chinh">Xem màn hình ứng dụng</a>
+      <a href="#demo" data-mo-tab="demo" class="nut chinh">▶ Mở hệ thống dùng thử</a>
+    </div>
+  </div>
+
+  <h2 class="khoang">Hệ thống gồm những gì</h2>
+  <div class="gt-mo-hinh">
+    <div class="gt-cot">
+      <div class="gt-o"><b>🚗 Tài xế</b><span>Không cài ứng dụng. Quét mã QR bằng ứng dụng ngân hàng, hoặc trả tiền mặt.</span></div>
+      <div class="gt-o"><b>📱 Nhân viên thu</b><span>Điện thoại: chụp ghi xe, xem xe nào cần thu, thu tiền, xác nhận xe ra.</span></div>
+      <div class="gt-o gt-sau"><b>📷 Camera (giai đoạn camera)</b><span>Thấy xe đỗ trong vạch, đối chiếu với xe nhân viên đã ghi.</span></div>
+    </div>
+    <div class="gt-mui" aria-hidden="true"><i>⇄</i></div>
+    <div class="gt-cot">
+      <div class="gt-o gt-lon"><b>Hệ thống trung tâm</b><span>Tính giờ, tính tiền theo biểu giá, tô màu từng xe, nhắc và cảnh báo, lưu mọi thao tác.</span></div>
+      <div class="gt-o gt-tien"><b>🏦 Ngân hàng</b><span>Tiền chuyển khoản vào tài khoản công ty. Ngân hàng báo về, xe tự chuyển "đã thu".</span></div>
+    </div>
+    <div class="gt-mui" aria-hidden="true"><i>→</i></div>
+    <div class="gt-cot">
+      <div class="gt-o"><b>🖥 Giám sát bãi</b><span>Sơ đồ trực tiếp, cảnh báo, xem bằng chứng, duyệt huỷ lượt ghi nhầm.</span></div>
+      <div class="gt-o"><b>🧾 Kế toán</b><span>Khớp tiền ngân hàng, tiền mặt theo ca, sao kê VETC.</span></div>
+      <div class="gt-o"><b>📊 Ban giám đốc</b><span>Doanh thu và thất thu theo bãi, ngày, nhân viên.</span></div>
+    </div>
+  </div>
+
+  <h2 class="khoang">Một lượt đỗ</h2>
+  <div class="buoc">
+    <div><b>Xe đỗ</b><br><span class="nho">Nhân viên chụp ảnh. Bắt đầu tính giờ.</span></div>
+    <div><b>15 phút đầu</b><br><span class="nho"><span class="cham" style="background:var(--xanh)"></span>Xe màu xanh, đếm ngược.</span></div>
+    <div><b>Cần thu</b><br><span class="nho"><span class="cham" style="background:var(--do)"></span>Xe màu đỏ. Lâu chưa thu thì báo giám sát.</span></div>
+    <div><b>Thu tiền</b><br><span class="nho"><span class="cham" style="background:var(--vang)"></span>QR hoặc tiền mặt. Xe màu vàng.</span></div>
+    <div><b>Xe ra</b><br><span class="nho">Còn thiếu thì ghi thất thu.</span></div>
+    <div><b>Cuối ca, cuối ngày</b><br><span class="nho">Nộp tiền, đối soát, báo cáo.</span></div>
+  </div>
+
+  <h2 class="khoang">Tiền đi đâu</h2>
+  <div class="gt-bang"><table class="bang">
+    <tr><th>Hình thức</th><th>Tiền về đâu</th><th>Kiểm bằng gì</th></tr>
+    <tr><td>Chuyển khoản QR</td><td>Thẳng vào tài khoản công ty</td><td>Ngân hàng báo, hệ thống tự khớp theo mã lượt đỗ</td></tr>
+    <tr><td>Tiền mặt</td><td>Nhân viên giữ, nộp cuối ca</td><td>Đối chiếu số ghi trên máy với số thực nộp</td></tr>
+    <tr><td>VETC</td><td>VETC chuyển về theo kỳ</td><td>Khớp file sao kê với khoản nhân viên đã ghi</td></tr>
+  </table></div>
+
+  <h2 class="khoang">Hôm nay và khi có hệ thống</h2>
+  <div class="gt-bang"><table class="bang">
+    <tr><th>Việc</th><th>Hôm nay</th><th>Khi có hệ thống</th></tr>
+    <tr><td>Ghi xe vào</td><td>Ghi giấy</td><td>Ảnh, biển số, giờ, vị trí</td></tr>
+    <tr><td>Biết xe nào cần thu</td><td>Nhân viên tự theo dõi</td><td>Danh sách xe đỏ, sơ đồ bãi</td></tr>
+    <tr><td>Đối chiếu tiền</td><td>Làm tay</td><td>Khớp từng khoản, biết khoản lệch</td></tr>
+    <tr><td>Quản lý kiểm tra</td><td>Phải ra bãi</td><td>Xem từ xa, có lịch sử</td></tr>
+  </table></div>
+
+  <h2 class="khoang">Triển khai theo ba bước</h2>
+  <div class="luoi luoi-3">
+    <div class="the"><h3>1. Thí điểm tại một bãi</h3><p>Ghi xe, tính tiền, thu QR thật và tiền mặt, sơ đồ trực tiếp, cảnh báo, sửa và huỷ lượt ghi nhầm.</p></div>
+    <div class="the"><h3>2. Vận hành nhiều bãi</h3><p>Ca và tiền mặt cuối ca, đối soát, báo cáo, ứng dụng Android, ghi nhận khi mất sóng, đào tạo nhân viên.</p></div>
+    <div class="the"><h3>3. Thêm camera</h3><p>Chạy thử tại bãi, đo kết quả, rồi triển khai camera đối chiếu với ghi nhận của nhân viên.</p></div>
+  </div>
+
+  <h2 class="khoang">Đáp ứng yêu cầu và câu hỏi thường gặp</h2>
+  <details class="the gt-mo"><summary><b>Yêu cầu của công ty và cách hệ thống đáp ứng</b> · 10 mục</summary>
+    <div class="gt-bang"><table class="bang">
+      <tr><th>Yêu cầu</th><th>Hệ thống làm gì</th><th>Bước</th></tr>
+      <tr><td>Sơ đồ bãi theo màu, đếm ngược</td><td>Sơ đồ 2D cho nhân viên và quản lý; xanh, đỏ nhấp nháy, vàng</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>Tính tiền theo block, đổi được</td><td>Biểu giá cấu hình theo bãi</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>QR đúng số tiền, có thu tay</td><td>VietQR tự xác nhận; thu tiền mặt ghi ngay tại xe</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>Chế độ đúng quy định và theo thực tế bãi</td><td>Công tắc theo từng bãi, mặc định Đúng quy định, có nhật ký ai đổi, lúc nào</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>Biết nhân viên đã tới xe chưa</td><td>Định vị trong ca, khoảng cách tới xe, cảnh báo leo thang</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>Cảnh báo và bằng chứng, công ty kết luận</td><td>Dòng thời gian, vị trí, ảnh cho từng lượt; giám sát ghi kết luận</td><td><span class="nhan poc">Thí điểm</span></td></tr>
+      <tr><td>Xem lại đường đi của nhân viên</td><td>Phát lại đường đi trong ca trên sơ đồ</td><td><span class="nhan b1">Vận hành</span></td></tr>
+      <tr><td>VETC</td><td>Ghi nhận khoản VETC, đối soát bằng file sao kê</td><td><span class="nhan b1">Vận hành</span></td></tr>
+      <tr><td>Tắt định vị trong ca là vi phạm</td><td>Cảnh báo giám sát khi mất vị trí</td><td><span class="nhan b1">Vận hành</span></td></tr>
+      <tr><td>Camera nhận diện xe trong, ngoài vạch, đọc biển số</td><td>Camera IP có sẵn (RTSP); đọc biển số khi góc nhìn cho phép</td><td><span class="nhan b2">Camera</span></td></tr>
+    </table></div>
+  </details>
+  <details class="the gt-mo"><summary><b>Tài xế không chuyển khoản thì sao?</b></summary><p>Thu tiền mặt như hiện nay, ghi ngay trên điện thoại, cuối ca đối chiếu.</p></details>
+  <details class="the gt-mo"><summary><b>Ghi nhầm biển số hoặc ghi trùng?</b></summary><p>Sửa biển số, hoặc gửi yêu cầu huỷ lượt. Giám sát duyệt mới huỷ; lượt đã huỷ vẫn nằm trong nhật ký. Lượt đã thu tiền không huỷ được.</p></details>
+  <details class="the gt-mo"><summary><b>Mất sóng ở bãi?</b></summary><p>Ở giai đoạn vận hành, điện thoại lưu tạm thao tác và gửi lên khi có sóng.</p></details>
+  <details class="the gt-mo"><summary><b>Định vị có chính xác tuyệt đối không?</b></summary><p>Định vị điện thoại lệch 5–20 m nên chỉ là tín hiệu gợi ý. Công ty xem bằng chứng và kết luận.</p></details>
+
+  <h2 class="khoang">Bước tiếp theo</h2>
+  <div class="the">
+    <p>Để làm thí điểm, công ty cho New Match biết:</p>
+    <ul>
+      <li>Bãi làm thí điểm; số nhân viên mỗi ca; công ty có cấp điện thoại không.</li>
+      <li>Biểu giá chính thức; giờ hoạt động, đỗ qua đêm, vé tháng, xe được miễn phí; yêu cầu biên lai, hoá đơn.</li>
+      <li>Tài khoản công ty nhận tiền; chế độ vận hành của từng bãi.</li>
+    </ul>
+    <p class="nho phu">Liên hệ: đầu mối New Match đã gửi đường dẫn này.</p>
+  </div>
+</section>
+
+<section class="trang" id="man-hinh"><div id="mh-goc"></div></section>
+<section class="trang" id="demo"></section>
+</main>
+<script src="assets/js/khung-demo.js"></script>
+<script src="assets/js/cau-hinh-bieu-gia-hinh-hoc.js"></script>
+<script src="assets/js/mo-phong-loi-nghiep-vu.js"></script>
+<script src="assets/js/mo-phong-vong-lap-bao-ve-ao.js"></script>
+<script src="assets/js/so-do-2d-svg.js"></script>
+<script src="assets/js/app-bao-ve-man-hinh.js"></script>
+<script src="assets/js/app-bao-ve-thu-tien-qr.js"></script>
+<script src="assets/js/huy-luot-ghi-nham.js"></script>
+<script src="assets/js/bang-dieu-hanh-quan-ly.js"></script>
+<script src="assets/js/man-hinh-du-lieu-mau.js"></script>
+<script src="assets/js/man-hinh-so-do-svg.js"></script>
+<script src="assets/js/man-hinh-app-nhan-vien.js"></script>
+<script src="assets/js/man-hinh-app-thu-tien.js"></script>
+<script src="assets/js/man-hinh-quan-tri.js"></script>
+<script src="assets/js/man-hinh-quan-tri-tien-ca.js"></script>
+<script src="assets/js/man-hinh-quan-tri-cau-hinh.js"></script>
+<script src="assets/js/man-hinh-quan-tri-camera-quyen.js"></script>
+<script src="assets/js/man-hinh-trinh-bay.js"></script>
+<script src="assets/js/khoi-dong-trang.js"></script>
+<script src="assets/js/kich-ban-dung-thu.js"></script>
+</body>
+</html>
